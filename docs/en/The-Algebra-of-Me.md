@@ -8,6 +8,10 @@ mepath:
   - text: Docs
     url: https://neurons-me.github.io/Cleaker/docs/
 canonical: https://neurons-me.github.io/Cleaker/docs/en/The-Algebra-of-Me.html
+image: https://neurons-me.github.io/Cleaker/docs/assets/algebra-of-me-og.png
+image_width: 1200
+image_height: 630
+image_alt: "The Algebra of .me — The singularity is .me. Three .me as sets, me(a), me(b) and me(c), with their intersections."
 crumb: the algebra of me
 scripts:
   - /assets/algebra-live/algebra-live.js?v=1
