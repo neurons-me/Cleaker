@@ -68,6 +68,10 @@ cleaker(me, "neurons.me"); // suign.neurons.me
 cleaker(me, "sui-desk"); // suign.sui-desk.local
 ```
 
+`new ME()` here is the void seed: one public constant (this.me after 4.5.0), so anyone can build the same identity.
+It is fine for mounting and reading; to hold a name, give the kernel a seed only you have
+(`new ME(who, secret)` or your own random seed) before claiming.
+
 ### Remote Pointers
 
 ```typescript
