@@ -23,6 +23,13 @@ export interface OpenNodeInput {
     headers?: Record<string, string>;
     fetcher?: typeof fetch;
     /**
+     * How long to wait for one origin's answer, in ms. claim() defaults to 15000 (a claim verifies a proof and persists,
+     * and a slow server can take seconds: a shorter wait reports a claim that did land as failed); signIn() to 5000.
+     * When the wait runs out the outcome is unknown, not failed: the error is TIMEOUT and the caller should ask again
+     * (signIn with the same identity tells whether the claim landed).
+     */
+    timeoutMs?: number;
+    /**
      * claim() only: a second namespace for an identity a monad already holds needs an identity-link from that identity's
      * anchor. Called once per attempt with the target of THIS proof; returning null sends no link.
      */
