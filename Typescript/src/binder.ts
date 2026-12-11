@@ -1835,6 +1835,12 @@ export function bindKernel(me: MeKernel, options: BindKernelOptions = {}): Cleak
     };
   }
 
+  // the wait for one origin's answer: the caller's own (a positive number of ms), else this operation's default
+  const timeoutOf = (input: OpenNodeInput, fallback: number) => {
+    const ms = Number(input.timeoutMs);
+    return Number.isFinite(ms) && ms > 0 ? ms : fallback;
+  };
+
   async function signIn(input: OpenNodeInput): Promise<OpenNodeResult> {
     const namespace = resolveNamespace(input.namespace);
     const identityHash = resolveIdentityHash(input.identityHash);
@@ -1859,7 +1865,7 @@ export function bindKernel(me: MeKernel, options: BindKernelOptions = {}): Cleak
         origin,
         namespace,
         identityHash,
-        5000,
+        timeoutOf(input, 5000),
         fetcher,
         input.headers || {},
       );
@@ -1911,7 +1917,7 @@ export function bindKernel(me: MeKernel, options: BindKernelOptions = {}): Cleak
     let lastError = 'CLAIM_FAILED';
 
     for (const origin of origins) {
-      const result = await claimRemote(origin, namespace, 5000, fetcher, input.headers || {}, input.link);
+      const result = await claimRemote(origin, namespace, timeoutOf(input, 15000), fetcher, input.headers || {}, input.link);
 
       if (!result.ok) {
         lastError = String(result.error || 'CLAIM_FAILED');
