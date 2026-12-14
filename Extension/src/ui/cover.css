@@ -1,0 +1,5 @@
+/* The panel and the popup: the page is the GUI's Theme (MUI CssBaseline-free), so only the frame is set here. */
+html,body{margin:0;min-height:100%}
+body{font-family:Roboto,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}
+#app[data-mode="popup"]{width:320px;min-height:440px}

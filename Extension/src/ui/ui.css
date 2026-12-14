@@ -1,0 +1,31 @@
+:root{color-scheme:dark light;--bg:#0b0b0c;--fg:#f2f2f2;--mute:#9a9aa2;--line:#26262b;--accent:#e9e9ef;--warn:#ffb020;--ok:#3ccf91}
+/* The GUI's Theme follows the OS (prefers-color-scheme) unless the person chose a mode; the panel/popup follow it the same way. */
+@media (prefers-color-scheme: light){:root{--bg:#f6f7f8;--fg:#141418;--mute:#5f636b;--line:#d9dbe0;--accent:#141418}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:13px/1.45 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+main{padding:16px;display:flex;flex-direction:column;gap:14px;min-width:320px}
+h1{font-size:15px;margin:0;font-weight:650;letter-spacing:.2px}
+h2{font-size:11px;margin:0 0 6px;color:var(--mute);text-transform:uppercase;letter-spacing:.8px;font-weight:600}
+section{border-top:1px solid var(--line);padding-top:12px}
+.qr{display:flex;flex-direction:column;align-items:center;gap:8px}
+/* The GUI's QR.me draws its own svgs (QR, .me wordmark, perimeter): no size or background forced on them here. */
+#qr-host{display:flex;justify-content:center}
+.mono{font:11.5px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;word-break:break-all;color:var(--accent)}
+.mute{color:var(--mute)}
+.row{display:flex;gap:8px;align-items:center}
+input{flex:1;background:color-mix(in srgb, var(--fg) 6%, var(--bg));color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:7px 9px;font:inherit}
+button{background:var(--fg);color:var(--bg);border:0;border-radius:8px;padding:7px 12px;font:inherit;font-weight:600;cursor:pointer}
+button.ghost{background:transparent;color:var(--fg);border:1px solid var(--line)}
+button.danger{background:transparent;color:#ff6b6b;border:1px solid #4a2020}
+pre{margin:0;background:color-mix(in srgb, var(--fg) 6%, var(--bg));border:1px solid var(--line);border-radius:8px;padding:8px;white-space:pre-wrap;word-break:break-all;font:11.5px/1.4 ui-monospace,Menlo,monospace}
+ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+li button{padding:4px 8px;font-size:11.5px;white-space:nowrap}
+li .mono{min-width:0;overflow-wrap:anywhere}
+li{display:flex;gap:8px;align-items:center;justify-content:space-between;border:1px solid var(--line);border-radius:8px;padding:6px 8px}
+.badge{font-size:10.5px;border:1px solid var(--line);border-radius:99px;padding:1px 7px;color:var(--mute)}
+.status{min-height:1.2em;color:var(--mute)}
+dl{display:grid;grid-template-columns:96px 1fr;gap:6px 10px;margin:0}
+dt{color:var(--mute)}
+dd{margin:0}
+.origin{font:600 15px/1.3 ui-monospace,Menlo,monospace;color:var(--warn);word-break:break-all}
+.actions{display:flex;gap:8px;justify-content:flex-end}

@@ -1,0 +1,40 @@
+{
+  "manifest_version": 3,
+  "name": "cleaker",
+  "version": "0.1.0",
+  "description": "cleaker: your .me in the browser. Sites you cleak get proofs, never keys.",
+  "minimum_chrome_version": "137",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA4FO8uJXm8PFCe4x04l873LddJCaSq4T8V0uSnZaDGOdH9GdANJfb28QUQgXO72bFW78gDFCdgykhtHw3hBGBmyGA6z2CXOegcdU7oj7EKGdq8IsPK6uEWAlqMPdNmqo4LHXkD+5OiM5wIaGEC60QkmYfAdSzY+tDfZRpN0qx7JpaFOvkHaYVO8C54y2rUkA5zb6aL9jUcJIHEvTfKeL8+JIoA2Vl3YAEcj6h2fJiaVmEKHkpwTqde54N01Ui6hXMheOx6BaeW3+NgsE91UwPtRl8Jm3gkrJsvQpIVeIRimJCQwBf5eycDBX5mBsbYDJwOZ+z9YU35mgFyAJ3eT/7KQIDAQAB",
+  "permissions": [
+    "storage",
+    "sidePanel",
+    "scripting",
+    "activeTab",
+    "tabs"
+  ],
+  "optional_host_permissions": [
+    "https://*/*",
+    "http://*/*"
+  ],
+  "background": {
+    "service_worker": "sw.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "cleaker",
+    "default_popup": "popup.html"
+  },
+  "side_panel": {
+    "default_path": "panel.html"
+  },
+  "externally_connectable": {
+    "matches": [
+      "https://cleaker.me/*",
+      "https://*.cleaker.me/*",
+      "https://neurons.me/*",
+      "https://*.neurons.me/*",
+      "http://localhost/*",
+      "http://127.0.0.1/*"
+    ]
+  }
+}

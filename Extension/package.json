@@ -1,0 +1,22 @@
+{
+  "name": "cleaker-extension",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "cleaker browser extension (MV3): tier-2 custody, an executor key under the owner's nodeGrants grant.",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test:unit": "tsx --test tests/unit/*.test.ts",
+    "test:browser": "node tests/browser/extension.browser.test.mjs",
+    "test:e2e": "node tests/e2e/monad.e2e.test.mjs",
+    "test": "npm run test:unit && npm run test:browser && npm run test:e2e",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "devDependencies": {
+    "vite": "^6.4.3",
+    "tsx": "*",
+    "typescript": "*",
+    "playwright": "*",
+    "@types/chrome": "*"
+  }
+}
