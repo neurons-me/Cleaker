@@ -36,7 +36,11 @@ chrome.permissions.onRemoved.addListener(async (p: { origins?: string[] }) => {
 async function handlePage(raw: unknown, sender: { origin?: string; url?: string }): Promise<unknown | undefined> {
   const origin = senderOrigin(sender); // the browser's word, never the message's (Agent-Protocol.md R2)
   const connection = await findConnection(local, origin);
-  if (!origin || !connection) return undefined; // not cleaked: say nothing
+  if (origin && !connection) { // not cleaked: say nothing, except that the extension is here (a well-formed detect only)
+    const probe = validatePageMessage(raw);
+    return probe.ok && probe.value.type === 'detect' ? presenceAnswer() : undefined;
+  }
+  if (!origin || !connection) return undefined;
   const v = validatePageMessage(raw);
   if (!v.ok) return { protocol: PROTOCOL, type: 'error', error: v.error };
   const msg = v.value;
@@ -45,7 +49,7 @@ async function handlePage(raw: unknown, sender: { origin?: string; url?: string 
   const config = await readConfig(local, pub);
   if (msg.type === 'detect') {
     return {
-      protocol: PROTOCOL, type: 'detected', version: EXTENSION_VERSION, tier: s.tier, cleaked: true,
+      protocol: PROTOCOL, type: 'detected', installed: true, version: EXTENSION_VERSION, tier: s.tier, cleaked: true,
       ...(connection.revealIdentity && config.identity ? { identity: { executorPublicKey: pub, grantId: connection.grant?.id ?? null, namespace: config.identity.namespace } } : {}),
     };
   }
@@ -72,9 +76,18 @@ const loadCleaked = () => listConnections(local).then((l) => { cleaked = new Set
 loadCleaked();
 chrome.storage.onChanged.addListener((changes: Record<string, unknown>, area: string) => { if (area === 'local' && 'connections' in changes) loadCleaked(); });
 
+/** What ANY listed origin (externally_connectable: cleaker.me, neurons.me, localhost, 127.0.0.1) may learn: that the extension is here. */
+const presenceAnswer = () => ({ protocol: PROTOCOL, type: 'detected', installed: true, version: EXTENSION_VERSION });
+
 function answerPage(m: unknown, sender: any, sendResponse: (r?: unknown) => void): boolean {
   const origin = senderOrigin(sender);
-  if (cleaked && (!origin || !cleaked.has(origin))) return false;
+  if (cleaked && (!origin || !cleaked.has(origin))) {
+    // Not cleaked: only presence (installed, version, protocol) -- no tier, no identity, no grant, nothing about the person --
+    // and only for a well-formed detect. Every other message from an uncleaked origin stays unanswered.
+    const v = validatePageMessage(m);
+    if (origin && v.ok && v.value.type === 'detect') { sendResponse(presenceAnswer()); return false; }
+    return false;
+  }
   handlePage(m, sender).then((r) => sendResponse(r), () => sendResponse());
   return true;
 }

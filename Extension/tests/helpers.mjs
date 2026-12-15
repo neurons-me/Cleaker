@@ -29,14 +29,14 @@ export function buildExtension(testHosts = []) {
 }
 
 /** A plain site on localhost:<port>. */
-export async function startSite(label) {
+export async function startSite(label, host = 'localhost') {
   const port = await freePort();
   const server = http.createServer((req, res) => {
     res.setHeader('content-type', 'text/html; charset=utf-8');
     res.end('<!doctype html><title>' + label + '</title><h1>' + label + '</h1>');
   });
-  await new Promise((r) => server.listen(port, 'localhost', r));
-  return { origin: 'http://localhost:' + port, close: () => new Promise((r) => server.close(r)) };
+  await new Promise((r, j) => { server.once('error', j); server.listen(port, host, r); });
+  return { origin: 'http://' + (host.includes(':') ? '[' + host + ']' : host) + ':' + port, close: () => new Promise((r) => { server.close(r); server.closeAllConnections?.(); }) };
 }
 
 export async function launch(extDir) {
@@ -52,6 +52,13 @@ export async function launch(extDir) {
 }
 
 /** A page's message to the extension (externally_connectable). { none: true } = no answer at all. */
+/** True when the answer is the presence answer and nothing else: installed, version, protocol (no tier, no identity, no cleaked). */
+export function presenceOnly(d) {
+  const r = d?.r;
+  return !!r && JSON.stringify(Object.keys(r).sort()) === JSON.stringify(['installed', 'protocol', 'type', 'version']) &&
+    r.installed === true && r.protocol === PROTOCOL && r.type === 'detected' && typeof r.version === 'string' && r.version.length > 0;
+}
+
 export async function ask(page, id, message) {
   return page.evaluate(([id, message]) => new Promise((resolve) => {
     const t = setTimeout(() => resolve({ none: true, timeout: true }), 4000);

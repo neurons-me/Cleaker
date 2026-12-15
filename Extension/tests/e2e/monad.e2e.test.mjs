@@ -11,7 +11,7 @@ import os from 'node:os';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { pathToFileURL } from 'node:url';
-import { HERE, PROTOCOL, ask, buildExtension, check, cleak, launch, openDoor, openPanel, requestWrite, signIn, stableJson, startSite, summary, ui } from '../helpers.mjs';
+import { HERE, PROTOCOL, ask, presenceOnly, buildExtension, check, cleak, launch, openDoor, openPanel, requestWrite, signIn, stableJson, startSite, summary, ui } from '../helpers.mjs';
 
 // E2E_EXTERNAL_MONAD=http://localhost:7400 E2E_ROOT=localhost runs the same flow against the dev-env monad (loopback only, never
 // the real cleaker.me): a NEW random test user is claimed there, with a random secret that is never printed or saved.
@@ -147,7 +147,7 @@ try {
   await waitFor(async () => (await ui(panel, { type: 'ui:state' })).identity === null);
   await panel.waitForFunction(() => document.querySelector('#qr')?.getAttribute('aria-label') === 'Expand .me QR'); // the door closes with the sign-out
   check('sign out clears the identity', (await ui(panel, { type: 'ui:state' })).identity === null);
-  check('signed out and a non-cleaked site: still no answer', (await ask(pageA, ext.id, { protocol: PROTOCOL, type: 'detect' })).none === true);
+  check('signed out and a non-cleaked site: presence only, no identity', presenceOnly(await ask(pageA, ext.id, { protocol: PROTOCOL, type: 'detect' })));
   await signIn(panel, OWNER, SECRET, {});
   const again = await waitFor(async () => (await ui(panel, { type: 'ui:state' })).identity);
   check('sign-in with username + secret (no Claim) signs in again', again?.namespace === NS, JSON.stringify(again));
@@ -281,7 +281,7 @@ try {
   const revokedWrite = await execWrite(NODE + '.afterRevoke', 1);
   check('a write after the revocation is refused by the monad (GRANT_NOT_FOUND)', revokedWrite.status === 403 && revokedWrite.json?.error === 'GRANT_NOT_FOUND', JSON.stringify(revokedWrite));
   await pageA.reload();
-  check('and the page is no longer answered at all', (await ask(pageA, ext.id, { protocol: PROTOCOL, type: 'detect' })).none === true);
+  check('and the page is back to presence only', presenceOnly(await ask(pageA, ext.id, { protocol: PROTOCOL, type: 'detect' })));
 } catch (e) {
   console.error(e);
   exitCode = 1;

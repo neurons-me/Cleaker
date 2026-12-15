@@ -10,7 +10,7 @@
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { PROTOCOL, SHOTS, ask, buildExtension, check, cleak, launch, openDoor, openPanel, requestWrite, seedIdentity, seedSiteGrant, slugOf, stableJson, startSite, summary, ui, verifyEd25519 } from '../helpers.mjs';
+import { PROTOCOL, SHOTS, ask, presenceOnly, buildExtension, check, cleak, launch, openDoor, openPanel, requestWrite, seedIdentity, seedSiteGrant, slugOf, stableJson, startSite, summary, ui, verifyEd25519 } from '../helpers.mjs';
 
 const NS = 'owner.test.local';
 const DEVICE = 'ext-test';
@@ -67,7 +67,22 @@ try {
       const status = await panel.textContent('#note');
       check('declined prompt: nothing changes', /Not allowed/.test(status) && (await ext.sw.evaluate(() => chrome.scripting.getRegisteredContentScripts())).length === 0);
       const d = await ask(pageA, ext.id, { protocol: PROTOCOL, type: 'detect' });
-      check('a site that is not cleaked gets no detect answer', d.none === true, JSON.stringify(d));
+      check('a site that is not cleaked gets only presence: installed, version, protocol', presenceOnly(d), JSON.stringify(d));
+      // the listed origins (manifest externally_connectable) all get presence: 127.0.0.1 too; an origin that is not listed gets nothing from Chrome
+      const loop = await startSite('loopback 127.0.0.1', '127.0.0.1');
+      const pageL = await ext.ctx.newPage();
+      await pageL.goto(loop.origin + '/');
+      check('127.0.0.1 (any port) is listed: it gets only presence', presenceOnly(await ask(pageL, ext.id, { protocol: PROTOCOL, type: 'detect' })), loop.origin);
+      let v6 = null;
+      try { v6 = await startSite('ipv6 loopback, not listed', '::1'); } catch { /* no IPv6 loopback on this machine */ }
+      if (v6) {
+        const pageV6 = await ext.ctx.newPage();
+        await pageV6.goto(v6.origin + '/');
+        const unlisted = await ask(pageV6, ext.id, { protocol: PROTOCOL, type: 'detect' });
+        check('an origin that is not listed (http://[::1]) is not answered at all', unlisted.none === true, JSON.stringify(unlisted));
+        await pageV6.close(); await v6.close();
+      }
+      await pageL.close(); await loop.close();
     } finally { await ext.close(); }
   }
 
@@ -126,7 +141,7 @@ try {
       const state0 = await ui(panel, { type: 'ui:state' });
       check('the public identity is what is kept', state0.identity?.namespace === NS && !('secret' in state0) && !('seed' in state0), JSON.stringify(state0));
       const pub = state0.executorPublicKey;
-      check('before the cleak: no mark, no answer', (await pageA.$('cleaker-mark')) === null && (await ask(pageA, ext.id, { protocol: PROTOCOL, type: 'detect' })).none === true);
+      check('before the cleak: no mark, presence only', (await pageA.$('cleaker-mark')) === null && presenceOnly(await ask(pageA, ext.id, { protocol: PROTOCOL, type: 'detect' })));
       await pageA.bringToFront();
       await panel.waitForFunction((n) => document.body.innerText.includes(n), 'owner.test.local');
       const withSite = await panel.evaluate(() => document.body.innerText.replace(/\s+/g, ' ').trim());
@@ -159,7 +174,9 @@ try {
       await pageC.goto(siteC.origin + '/');
       await pageC.waitForTimeout(500);
       check('no mark on a site that is not cleaked', (await pageC.$('cleaker-mark')) === null);
-      check('a site that is not cleaked gets no detect answer', (await ask(pageC, ext.id, { protocol: PROTOCOL, type: 'detect' })).none === true);
+      check('a site that is not cleaked gets only presence: installed, version, protocol', presenceOnly(await ask(pageC, ext.id, { protocol: PROTOCOL, type: 'detect' })));
+      check('...and nothing else: a write request from it is not answered', (await ask(pageC, ext.id, { protocol: PROTOCOL, type: 'requestWrite', write: { namespace: 'x', expression: 'apps.x', value: 1, expectedHeadHash: null } })).none === true);
+      check('...and a malformed detect is not answered', (await ask(pageC, ext.id, { protocol: PROTOCOL, type: 'detect', extra: 1 })).none === true);
 
       const det = keep(await ask(pageA, ext.id, { protocol: PROTOCOL, type: 'detect' }));
       check('detect on a cleaked site: installed, tier, no identity', det.r?.type === 'detected' && det.r.cleaked === true && det.r.tier === 'extension' && !('identity' in det.r), JSON.stringify(det));
@@ -282,7 +299,7 @@ try {
         !un.connections.some((c) => c.origin === siteA.origin));
       check('uncleak: permissions.remove attempted (a test build\'s declared host cannot be removed)', un.permissionRemoved === false);
       await pageA.reload(); await pageA.waitForTimeout(500);
-      check('after uncleak: no mark, no answer', (await pageA.$('cleaker-mark')) === null && (await ask(pageA, ext.id, { protocol: PROTOCOL, type: 'detect' })).none === true);
+      check('after uncleak: no mark, presence only', (await pageA.$('cleaker-mark')) === null && presenceOnly(await ask(pageA, ext.id, { protocol: PROTOCOL, type: 'detect' })));
     } finally { await ext.close(); }
   }
 } catch (e) {
