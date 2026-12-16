@@ -63,4 +63,19 @@ run('NS4 - operation and path roundtrip stays stable', () => {
   );
 });
 
+// An IPv4 address is one host: `127.0.0.1` used to parse as handle `127` under root `0.0.1`.
+run('NS5 - an IPv4 address is one namespace, never handle + root', () => {
+  for (const [raw, host, port] of [['127.0.0.1', '127.0.0.1', null], ['127.0.0.1:8161', '127.0.0.1', 8161], ['192.168.1.57', '192.168.1.57', null]] as const) {
+    const parsed = parseNamespaceExpression(raw);
+    assert.equal(parsed.prefix, null, `${raw}: no handle`);
+    assert.equal(parsed.constant, host, `${raw}: the whole address is the constant`);
+    assert.equal(parsed.fqdn, host);
+    assert.equal(parsed.transport.port, port);
+  }
+  // names that only look numeric in part keep the handle rule
+  assert.equal(parseNamespaceExpression('suign.localhost').prefix, 'suign');
+  assert.equal(parseNamespaceExpression('a.b.c.d').prefix, 'a');
+  assert.equal(parseNamespaceExpression('127.example.com').prefix, '127');
+});
+
 console.log('All cleaker namespace expression tests passed.');

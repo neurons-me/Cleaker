@@ -192,6 +192,17 @@ function deriveConstantAndPrefix(base: string): {
   // `constant` name the space; `name.space` and `name.space:8080` are the same namespace reached through two doors.
   const normalized = normalizeBaseToken(base);
 
+  // An IPv4 address is one host, not four labels: its first octet is not a handle and the rest is not a root.
+  if (/^\d{1,3}(\.\d{1,3}){3}$/.test(normalized.host)) {
+    return {
+      fqdn: normalized.host,
+      prefix: null,
+      constant: normalized.host,
+      labels: normalized.labels,
+      port: normalized.port,
+    };
+  }
+
   if (normalized.labels.length === 2 && normalized.labels[1] === 'localhost') {
     return {
       fqdn: normalized.host,
