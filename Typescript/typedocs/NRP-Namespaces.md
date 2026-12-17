@@ -10,7 +10,7 @@ When Beatle receives input like `jabellae` or `cleaker.me[host:localhost|protoco
 
 ```txt
 jabellae
-jabellae.suis-macbook-air.local
+jabellae.my-laptop.local
 cleaker.me[host:localhost|protocol:http|port:8161]:open/profile
 me://jabellae.cleaker.me/photos/iphone
 ```
@@ -52,8 +52,8 @@ Examples:
 jabellae
   → base: jabellae, fqdn: jabellae
 
-jabellae.suis-macbook-air.local
-  → prefix: jabellae, constant: local, fqdn: jabellae.suis-macbook-air.local
+jabellae.my-laptop.local
+  → prefix: jabellae, constant: local, fqdn: jabellae.my-laptop.local
 
 cleaker.me[host:localhost|protocol:http|port:8161]:open/profile
   → base: cleaker.me

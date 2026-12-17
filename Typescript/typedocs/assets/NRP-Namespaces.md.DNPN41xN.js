@@ -1,5 +1,5 @@
 import{_ as s,o as e,c as n,ae as i}from"./chunks/framework.DQclF37K.js";const k=JSON.parse('{"title":"Cleaker — Namespace Grammar for NRP","description":"","frontmatter":{},"headers":[],"relativePath":"NRP-Namespaces.md","filePath":"NRP-Namespaces.md"}'),p={name:"NRP-Namespaces.md"};function l(t,a,r,o,h,c){return e(),n("div",null,[...a[0]||(a[0]=[i(`<h1 id="cleaker-—-namespace-grammar-for-nrp" tabindex="-1">Cleaker — Namespace Grammar for NRP <a class="header-anchor" href="#cleaker-—-namespace-grammar-for-nrp" aria-label="Permalink to &quot;Cleaker — Namespace Grammar for NRP&quot;">​</a></h1><p>Cleaker is the <strong>namespace grammar layer</strong>. It sits between raw strings and the NRP resolver.</p><p>When Beatle receives input like <code>jabellae</code> or <code>cleaker.me[host:localhost|protocol:http|port:8161]:open/profile</code>, Cleaker parses each leaf into a structured <code>ParsedNamespaceExpression</code> before the NRP expression is sent over the wire.</p><hr><h2 id="what-cleaker-parses" tabindex="-1">What Cleaker Parses <a class="header-anchor" href="#what-cleaker-parses" aria-label="Permalink to &quot;What Cleaker Parses&quot;">​</a></h2><div class="language-txt vp-adaptive-theme"><button title="Copy Code" class="copy"></button><span class="lang">txt</span><pre class="shiki shiki-themes github-light github-dark vp-code" tabindex="0"><code><span class="line"><span>jabellae</span></span>
-<span class="line"><span>jabellae.suis-macbook-air.local</span></span>
+<span class="line"><span>jabellae.my-laptop.local</span></span>
 <span class="line"><span>cleaker.me[host:localhost|protocol:http|port:8161]:open/profile</span></span>
 <span class="line"><span>me://jabellae.cleaker.me/photos/iphone</span></span></code></pre></div><p>All of these are valid Cleaker namespace expressions. The parser returns:</p><div class="language-ts vp-adaptive-theme"><button title="Copy Code" class="copy"></button><span class="lang">ts</span><pre class="shiki shiki-themes github-light github-dark vp-code" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;">{</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;">  raw,            </span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D;">// original input</span></span>
@@ -21,8 +21,8 @@ import{_ as s,o as e,c as n,ae as i}from"./chunks/framework.DQclF37K.js";const k
 <span class="line"><span>kv        = key &#39;:&#39; value</span></span></code></pre></div><p>Examples:</p><div class="language-txt vp-adaptive-theme"><button title="Copy Code" class="copy"></button><span class="lang">txt</span><pre class="shiki shiki-themes github-light github-dark vp-code" tabindex="0"><code><span class="line"><span>jabellae</span></span>
 <span class="line"><span>  → base: jabellae, fqdn: jabellae</span></span>
 <span class="line"><span></span></span>
-<span class="line"><span>jabellae.suis-macbook-air.local</span></span>
-<span class="line"><span>  → prefix: jabellae, constant: local, fqdn: jabellae.suis-macbook-air.local</span></span>
+<span class="line"><span>jabellae.my-laptop.local</span></span>
+<span class="line"><span>  → prefix: jabellae, constant: local, fqdn: jabellae.my-laptop.local</span></span>
 <span class="line"><span></span></span>
 <span class="line"><span>cleaker.me[host:localhost|protocol:http|port:8161]:open/profile</span></span>
 <span class="line"><span>  → base: cleaker.me</span></span>
