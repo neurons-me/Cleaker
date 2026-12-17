@@ -19,14 +19,14 @@ machine that ever runs a monad silently mint its own namespace, which is the opp
 
 | Term | What it is | Example |
 |---|---|---|
-| **host** | Physical surface / transport. Where a request enters. | `local.host`, `suis-macbook-air.local`, `127.0.0.1` |
+| **host** | Physical surface / transport. Where a request enters. | `local.host`, `my-laptop.local`, `127.0.0.1` |
 | **namespace** | Semantic context. A ledger — an addressable index of paths and references. | `cleaker.me`, `local.cleaker`, `jabellae.cleaker.me` |
-| **path** | An address inside a namespace. | `hosts.suis-macbook-air.photos`, `groups.family.member.jabellae` |
+| **path** | An address inside a namespace. | `hosts.my-laptop.photos`, `groups.family.member.jabellae` |
 | **value** | What lives at a path: data, a claim, a derivation, or a pointer. | `{ __ptr: "..." }`, a profile field, a claim record |
 
 `.` composes **within** a namespace — real membership (`jabellae.cleaker.me` is one identity
 inside `cleaker.me`'s tree). `/` connects **across** host, surface, app, and path — a relation,
-never membership. `jabellae.suis-macbook-air.local` reads as valid `.`-composition but is a
+never membership. `jabellae.my-laptop.local` reads as valid `.`-composition but is a
 category error: it dot-joins a subject onto a *host*, not a namespace. The correct shape for
 "who is this, at this physical machine" is `<host>/@<user>` (a relation) — and that relation,
 alone, resolves to nothing: there is no ledger at a bare host to write it into. See §3.
@@ -50,12 +50,12 @@ many of these. It never *is* one by default.
 host: local.host                          ← surface, not namespace
 app: photos                                ← generic view, parameterized below
 namespace: jabellae.cleaker.me             ← context being read
-path: hosts.suis-macbook-air.photos        ← address within that context
+path: hosts.my-laptop.photos        ← address within that context
 ```
 
 Read aloud: *entering through this host, running this app, reading the context
 `jabellae.cleaker.me`, at the path that points to photos physically held by the host
-`suis-macbook-air`.* The same `photos` app, pointed at a different namespace, resolves and
+`my-laptop`.* The same `photos` app, pointed at a different namespace, resolves and
 renders completely different data — this is exactly `this.gui`'s existing pattern
 (`BlocksTable`, `UsersTable`, `HostSurface`: one component, `endpoint`/`namespace` props decide
 what it shows), just now named precisely.
@@ -65,7 +65,7 @@ what it shows), just now named precisely.
 Heavy data stays where it was produced — a host's local filesystem, its own kernel, mesh
 storage, an encrypted blob, a phone, whatever physically holds it. The namespace never becomes a
 Dropbox. What a namespace holds is the **resolvable shape**: `photos[]`, `people[]`,
-`hosts.suis-macbook-air.photos → { __ptr: "..." }`. `{ __ptr }` is not a new mechanism —
+`hosts.my-laptop.photos → { __ptr: "..." }`. `{ __ptr }` is not a new mechanism —
 `BlocksTable.tsx`'s `formatResolvedValue()` already renders it distinctly (a `→` arrow, `share`
 icon) — this doc just names the pattern it was already built for: a namespace path resolves to a
 pointer, and following that pointer is a separate hop, potentially against a different host
@@ -141,7 +141,7 @@ context-following distinction exists specifically to catch that class of mistake
 ## 6. What this doc is not
 
 - Not a new grammar. [NRP-Namespaces.md](./NRP-Namespaces.md)'s parser already accepts
-  `jabellae.suis-macbook-air.local` as valid *syntax* — that doesn't change. This doc says which
+  `jabellae.my-laptop.local` as valid *syntax* — that doesn't change. This doc says which
   forms are the *semantically correct* target for a real write, not which forms parse.
 - Not a claim that hosts are unimportant. A host is where computation and storage actually
   happen — see §3. It simply isn't where a ledger's identity lives.
