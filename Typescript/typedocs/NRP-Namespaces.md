@@ -2,17 +2,17 @@
 
 Cleaker is the **namespace grammar layer**. It sits between raw strings and the NRP resolver.
 
-When Beatle receives input like `jabellae` or `cleaker.me[host:localhost|protocol:http|port:8161]:open/profile`, Cleaker parses each leaf into a structured `ParsedNamespaceExpression` before the NRP expression is sent over the wire.
+When Beatle receives input like `lucia` or `cleaker.me[host:localhost|protocol:http|port:8161]:open/profile`, Cleaker parses each leaf into a structured `ParsedNamespaceExpression` before the NRP expression is sent over the wire.
 
 ---
 
 ## What Cleaker Parses
 
 ```txt
-jabellae
-jabellae.my-laptop.local
+lucia
+lucia.my-laptop.local
 cleaker.me[host:localhost|protocol:http|port:8161]:open/profile
-me://jabellae.cleaker.me/photos/iphone
+me://lucia.cleaker.me/photos/iphone
 ```
 
 All of these are valid Cleaker namespace expressions. The parser returns:
@@ -49,11 +49,11 @@ kv        = key ':' value
 Examples:
 
 ```txt
-jabellae
-  → base: jabellae, fqdn: jabellae
+lucia
+  → base: lucia, fqdn: lucia
 
-jabellae.my-laptop.local
-  → prefix: jabellae, constant: local, fqdn: jabellae.my-laptop.local
+lucia.my-laptop.local
+  → prefix: lucia, constant: local, fqdn: lucia.my-laptop.local
 
 cleaker.me[host:localhost|protocol:http|port:8161]:open/profile
   → base: cleaker.me
@@ -90,8 +90,8 @@ Two validity flags:
 Cleaker also handles the `me://` URI scheme. The scheme is stripped before parsing:
 
 ```txt
-me://jabellae.cleaker.me/photos/iphone
-  → base: jabellae.cleaker.me
+me://lucia.cleaker.me/photos/iphone
+  → base: lucia.cleaker.me
   → path: photos/iphone
 ```
 

@@ -20,13 +20,13 @@ machine that ever runs a monad silently mint its own namespace, which is the opp
 | Term | What it is | Example |
 |---|---|---|
 | **host** | Physical surface / transport. Where a request enters. | `local.host`, `my-laptop.local`, `127.0.0.1` |
-| **namespace** | Semantic context. A ledger — an addressable index of paths and references. | `cleaker.me`, `local.cleaker`, `jabellae.cleaker.me` |
-| **path** | An address inside a namespace. | `hosts.my-laptop.photos`, `groups.family.member.jabellae` |
+| **namespace** | Semantic context. A ledger — an addressable index of paths and references. | `cleaker.me`, `local.cleaker`, `lucia.cleaker.me` |
+| **path** | An address inside a namespace. | `hosts.my-laptop.photos`, `groups.family.member.lucia` |
 | **value** | What lives at a path: data, a claim, a derivation, or a pointer. | `{ __ptr: "..." }`, a profile field, a claim record |
 
-`.` composes **within** a namespace — real membership (`jabellae.cleaker.me` is one identity
+`.` composes **within** a namespace — real membership (`lucia.cleaker.me` is one identity
 inside `cleaker.me`'s tree). `/` connects **across** host, surface, app, and path — a relation,
-never membership. `jabellae.my-laptop.local` reads as valid `.`-composition but is a
+never membership. `lucia.my-laptop.local` reads as valid `.`-composition but is a
 category error: it dot-joins a subject onto a *host*, not a namespace. The correct shape for
 "who is this, at this physical machine" is `<host>/@<user>` (a relation) — and that relation,
 alone, resolves to nothing: there is no ledger at a bare host to write it into. See §3.
@@ -42,19 +42,19 @@ deliberately *not* `local.me`, precisely so a general-purpose local surface does
 namespace of its own).
 
 A namespace is not "whatever host is answering right now." It is a curated, designated context —
-`cleaker.me` (public), `local.cleaker` (local-scope), `jabellae.cleaker.me` (one identity's own
+`cleaker.me` (public), `local.cleaker` (local-scope), `lucia.cleaker.me` (one identity's own
 context), `mexicoencuesta.com.mx` (a third-party designated space). A host can *serve* one or
 many of these. It never *is* one by default.
 
 ```
 host: local.host                          ← surface, not namespace
 app: photos                                ← generic view, parameterized below
-namespace: jabellae.cleaker.me             ← context being read
+namespace: lucia.cleaker.me             ← context being read
 path: hosts.my-laptop.photos        ← address within that context
 ```
 
 Read aloud: *entering through this host, running this app, reading the context
-`jabellae.cleaker.me`, at the path that points to photos physically held by the host
+`lucia.cleaker.me`, at the path that points to photos physically held by the host
 `my-laptop`.* The same `photos` app, pointed at a different namespace, resolves and
 renders completely different data — this is exactly `this.gui`'s existing pattern
 (`BlocksTable`, `UsersTable`, `HostSurface`: one component, `endpoint`/`namespace` props decide
@@ -141,7 +141,7 @@ context-following distinction exists specifically to catch that class of mistake
 ## 6. What this doc is not
 
 - Not a new grammar. [NRP-Namespaces.md](./NRP-Namespaces.md)'s parser already accepts
-  `jabellae.my-laptop.local` as valid *syntax* — that doesn't change. This doc says which
+  `lucia.my-laptop.local` as valid *syntax* — that doesn't change. This doc says which
   forms are the *semantically correct* target for a real write, not which forms parse.
 - Not a claim that hosts are unimportant. A host is where computation and storage actually
   happen — see §3. It simply isn't where a ledger's identity lives.

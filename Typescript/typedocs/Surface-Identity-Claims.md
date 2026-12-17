@@ -48,7 +48,7 @@ proxy enforcement — MISSING  (§4)
 
 A surface's keypair proves nothing about which namespace it's entitled to serve. Nothing today
 binds `MONAD_PUBLIC_KEY`/`identityHash` to a specific namespace the way `claimNamespace()`
-binds a human's key to `jabellae.cleaker.me`. A surface can *say* `metadata.namespace: "cleaker.me"`
+binds a human's key to `lucia.cleaker.me`. A surface can *say* `metadata.namespace: "cleaker.me"`
 in its own self-report and nothing checks whether it has any right to.
 
 ## 3. What a surface claim would look like
