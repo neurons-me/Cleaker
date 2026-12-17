@@ -22,11 +22,13 @@
     document.documentElement.classList.add("gui-boot");
   </script>
   <!-- No icon font: every icon is inline SVG; hide any icon-font span so its name never shows as text. -->
-  <style>.material-symbols-rounded,.material-symbols-outlined,.material-icons{display:none!important} body{margin:0} .gui-boot #static-landing{display:none}</style>
+  <style> body{margin:0} .gui-boot #static-landing{display:none}</style>
   <!-- Pinned dependencies (jsDelivr, exact versions, Subresource Integrity), same as /.me/Demos/, the Robots / Smart Cities landings and ContextLab. -->
   <script src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js" integrity="sha384-DGyLxAyjq0f9SPpVevD6IgztCFlnMF6oW/XQGmfe+IsZ8TqEiDrcHkMLKI6fiB/Z" crossorigin="anonymous"></script>
   <script src="https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js" integrity="sha384-gTGxhz21lVGYNMcdJOyq01Edg0jhn/c22nsx0kyqP0TxaV5WVdsSH1fSDUf5YJj1" crossorigin="anonymous"></script>
-  <script src="https://cdn.jsdelivr.net/npm/this.gui@4.5.0/dist/this.gui.umd.js" integrity="sha384-ZFehKGLrKWBfeNbkHhzF+wQN7CI5HZj8yB+wVt81jrd9G9ivn3ZfvlW8AtEDveEL" crossorigin="anonymous"></script>
+  <!-- .GUI's icons (Material Symbols Rounded): the font its own components draw with (Cleaker's panel: close, QR settings) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/this.gui@4.5.8/dist/material-symbols.css" integrity="sha384-dvUfVVY6nb2ef6F+dRTsSozZpefoOvMox4Ay4fQP86bSU+6yHovoYYKaRtwS+mca" crossorigin="anonymous" />
+  <script src="https://cdn.jsdelivr.net/npm/this.gui@4.5.8/dist/this.gui.umd.js" integrity="sha384-TG6AholXx6oQsLDp6UxwSTwNA/8qCaoqwfuuEK7jQUIeVeBtr0SUmZ8HUeFOEfwF" crossorigin="anonymous"></script>
   <!-- .me syntax colours for the inline .me expressions in card descriptions (shared: /.me/assets/me-syntax/) -->
   <link rel="stylesheet" href="https://neurons-me.github.io/.me/assets/me-syntax/me-syntax.css">
   <script src="https://neurons-me.github.io/.me/assets/me-syntax/me-syntax.js"></script>
