@@ -22,6 +22,15 @@ export default defineConfig({
     ['meta', { name: 'twitter:title', content: 'cleaker — Documentation' }],
     ['meta', { name: 'twitter:description', content: 'Contextual namespace binding. Resolution before direction; name before place.' }],
   ],
+  // One canonical address per page: Pages also serves every page without ".html".
+  transformHead({ pageData }) {
+    const file = pageData.relativePath
+    const headTags = pageData.frontmatter.head || []
+    const hasOwn = headTags.some(([tag, a]) => a && (a.rel === 'canonical' || a['http-equiv'] === 'refresh'))
+    if (file === '404.md' || hasOwn) return []
+    const page = file.replace(/(^|\/)index\.md$/, '$1').replace(/\.md$/, '.html')
+    return [['link', { rel: 'canonical', href: `https://neurons-me.github.io${base}${page.split('/').map(encodeURIComponent).join('/')}` }]]
+  },
   themeConfig: {
     nav: [
       { text: 'Home', link: '/' },
